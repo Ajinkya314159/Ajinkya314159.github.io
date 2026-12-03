@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robotics Journey | Ajinkya Jawahire</title>
+<meta name="description" content="Ajinkya Jawahire's robotics journey: from aerospace fundamentals to an autonomous UAV with ROS2, YOLOv8 edge AI and LiDAR.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--bg:#060606;--tx:#f2f2f2;--mu:#8a8a8a;--bd:#1f1f1f;--rd:#ff2d2d}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif}
+body{margin:0;overflow:hidden;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px}
+.fd{font-family:Syne,sans-serif}.fm{font-family:'DM Mono',monospace}
+.mu{color:var(--mu)}.rd{color:var(--rd)}
+/* Bezel: fixed dotted device frame; content scrolls inside it */
+#bezel{position:fixed;inset:14px;border:1.5px dotted rgba(255,255,255,.17);border-radius:16px;pointer-events:none;z-index:50}
+#bezel i{position:absolute;width:14px;height:14px;border:2px solid var(--rd)}
+#bezel i:nth-child(1){top:-2px;left:-2px;border-width:2px 0 0 2px;border-radius:7px 0 0 0}
+#bezel i:nth-child(2){top:-2px;right:-2px;border-width:2px 2px 0 0;border-radius:0 7px 0 0}
+#bezel i:nth-child(3){bottom:-2px;left:-2px;border-width:0 0 2px 2px;border-radius:0 0 0 7px}
+#bezel i:nth-child(4){bottom:-2px;right:-2px;border-width:0 2px 2px 0;border-radius:0 0 7px 0}
+#bezel b{position:absolute;top:-3px;left:50%;width:44px;height:5px;margin-left:-22px;background:var(--bg);border-radius:0 0 6px 6px}
+#scroll{position:fixed;inset:14px;border-radius:16px;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;overscroll-behavior:contain}
+#scroll::-webkit-scrollbar{width:3px}#scroll::-webkit-scrollbar-thumb{background:#2a2a2a}
+#bar{position:fixed;top:14px;left:14px;height:2px;width:0;background:var(--rd);z-index:60;border-radius:2px}
+@media(max-width:560px){#bezel,#scroll{inset:7px;border-radius:12px}#bar{top:7px;left:7px}}
+#nav{position:fixed;top:14px;left:14px;right:14px;z-index:40;border-radius:16px 16px 0 0;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+#nav.sc{background:rgba(6,6,6,.88);backdrop-filter:blur(16px);border-color:var(--bd)}
+@media(max-width:560px){#nav{top:7px;left:7px;right:7px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 12px 'DM Mono',monospace;letter-spacing:.08em;padding:12px 24px;border-radius:8px;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.b-r{background:var(--rd);color:#fff;border:1px solid var(--rd)}.b-r:hover{background:#ff4747}
+.b-o{border:1px solid #333;color:#fff}.b-o:hover{border-color:#fff}
+.lbl{font:400 10.5px 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--rd)}
+.tag{font:400 10px 'DM Mono',monospace;border:1px solid #2a2a2a;color:#a8a8a8;padding:2px 8px;border-radius:4px;display:inline-block}
+.card{background:#0b0b0b;border:1px solid var(--bd);border-radius:12px;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:#3a3a3a}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;transform:none}
+/* Timeline */
+.tl{position:relative;padding-left:34px;border-left:1.5px dotted #333;margin-left:6px}
+.tl .dot{position:absolute;left:-7.5px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid #555;transition:all .4s}
+.tl.in .dot{border-color:var(--rd);background:var(--rd);box-shadow:0 0 12px rgba(255,45,45,.5)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rd);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="bezel" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+
+<header id="nav">
+  <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="index.html" class="fd font-extrabold text-lg">AJ<span class="rd">.</span></a>
+    <a href="index.html" class="btn b-r" style="padding:9px 18px">← Back to Portfolio</a>
+  </div>
+</header>
+
+<div id="scroll"><main>
+
+<!-- Hero -->
+<section class="flex flex-col justify-center" style="min-height:calc(100vh - 28px);padding-top:64px">
+  <div class="max-w-5xl mx-auto px-6 w-full py-20">
+    <p class="lbl mb-7 rv">Ajinkya Jawahire · Chapter index</p>
+    <h1 class="fd font-extrabold leading-[.95] mb-7 rv" style="font-size:clamp(2.8rem,9vw,6rem)">Robotics<br><span class="rd">Journey</span></h1>
+    <p class="mu max-w-xl leading-relaxed mb-10 rv" style="transition-delay:.1s">How aerospace fundamentals led me to building autonomous UAV systems that combine robotics, computer vision, embedded computing and edge AI.</p>
+    <div class="flex flex-wrap gap-3 rv" style="transition-delay:.2s">
+      <a href="#chapters" class="btn b-o">Follow the journey ↓</a>
+      <a href="#flagship" class="btn b-o">Jump to the main project</a>
+    </div>
+  </div>
+</section>
+
+<!-- Chapters -->
+<section id="chapters" class="border-t border-[#1f1f1f]">
+  <div class="max-w-5xl mx-auto px-6 py-24">
+    <p class="lbl mb-4 rv">The path</p>
+    <h2 class="fd font-extrabold leading-tight mb-14 rv" style="font-size:clamp(1.9rem,4vw,2.9rem)">From fundamentals to <span class="rd">autonomy</span></h2>
+    <div class="space-y-14">
+      <div class="tl rv"><span class="dot"></span>
+        <p class="fm text-xs mu mb-2">CHAPTER 01 · LEARNING</p><h3 class="fd font-bold text-xl mb-3">Aerospace fundamentals</h3>
+        <p class="mu text-sm leading-relaxed max-w-xl mb-4">B.Tech in Aerospace Engineering at MIT ADT University, graduating in 2026. This is where I built the base in aerodynamics, CAD with SolidWorks and CFD with ANSYS Fluent.</p>
+        <div class="flex flex-wrap gap-2"><span class="tag">SolidWorks</span><span class="tag">ANSYS Fluent</span><span class="tag">CATIA</span></div></div>
+      <div class="tl rv"><span class="dot"></span>
+        <p class="fm text-xs mu mb-2">CHAPTER 02 · BUILDING</p><h3 class="fd font-bold text-xl mb-3">Airframes and aerodynamics</h3>
+        <p class="mu text-sm leading-relaxed max-w-xl mb-4">I designed and fabricated an airfoil-shaped quadcopter to explore lifting-body benefits in multirotor platforms, and ran CFD studies on airfoil-based UAV configurations, producing pressure and velocity contours to evaluate performance.</p>
+        <div class="flex flex-wrap gap-2"><span class="tag">XFLR5</span><span class="tag">ANSYS Fluent</span><span class="tag">3D Printing</span></div></div>
+      <div class="tl rv"><span class="dot"></span>
+        <p class="fm text-xs mu mb-2">CHAPTER 03 · KEY PROJECT</p><h3 class="fd font-bold text-xl mb-3">Adding autonomy to the airframe</h3>
+        <p class="mu text-sm leading-relaxed max-w-xl mb-4">I developed a complete autonomous UAV platform with onboard object detection and LiDAR-assisted obstacle avoidance, running on edge AI hardware.</p>
+        <a href="#flagship" class="fm text-xs rd">See the full breakdown ↓</a></div>
+      <div class="tl rv"><span class="dot"></span>
+        <p class="fm text-xs mu mb-2">CHAPTER 04 · CURRENT INTERESTS</p><h3 class="fd font-bold text-xl mb-3">Where this is heading</h3>
+        <p class="mu text-sm leading-relaxed max-w-xl mb-4">I am drawn to the intersection of aerospace, robotics, autonomy and embedded AI, and I am exploring ROS2-based robotic architectures. My goal is to contribute to next-generation autonomous vehicles and intelligent robotic systems.</p>
+        <div class="flex flex-wrap gap-2"><span class="tag">ROS2</span><span class="tag">Autonomy</span><span class="tag">Embedded AI</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Flagship project -->
+<section id="flagship" class="border-t border-[#1f1f1f]">
+  <div class="max-w-5xl mx-auto px-6 py-24">
+    <p class="lbl mb-4 rv">Main project</p>
+    <h2 class="fd font-extrabold leading-tight mb-5 rv" style="font-size:clamp(1.7rem,3.6vw,2.6rem)">Onboard Object Detection &amp; Avoidance Using Edge AI and Monocular Vision with <span class="rd">LiDAR Support</span></h2>
+    <p class="mu max-w-2xl text-sm leading-relaxed mb-10 rv">A complete autonomous UAV platform where hardware, software and AI work together on board, with detection and avoidance running on the aircraft itself.</p>
+    <div class="grid sm:grid-cols-3 gap-4 mb-12">
+      <div class="card p-6 rv"><p class="fd font-extrabold text-3xl">~30–38</p><p class="fm text-xs mu mt-2">FPS · real-time YOLOv8 detection</p></div>
+      <div class="card p-6 rv" style="transition-delay:.1s"><p class="fd font-extrabold text-3xl">~₹35,600</p><p class="fm text-xs mu mt-2">total build cost</p></div>
+      <div class="card p-6 rv" style="transition-delay:.2s"><p class="fd font-extrabold text-3xl">ROS2</p><p class="fm text-xs mu mt-2">+ MAVLink to the flight controller</p></div>
+    </div>
+    <p class="lbl mb-4 rv">System breakdown</p>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="card p-6 rv"><p class="fm text-xs rd mb-2">01 · PERCEPTION</p><h3 class="fd font-bold mb-2">Monocular vision + YOLOv8</h3><p class="mu text-sm leading-relaxed">Real-time object detection on edge AI hardware at roughly 30–38 FPS.</p></div>
+      <div class="card p-6 rv" style="transition-delay:.1s"><p class="fm text-xs rd mb-2">02 · RANGING</p><h3 class="fd font-bold mb-2">LiDAR support</h3><p class="mu text-sm leading-relaxed">LiDAR-assisted obstacle avoidance supporting the camera-based detection.</p></div>
+      <div class="card p-6 rv"><p class="fm text-xs rd mb-2">03 · COMPUTE &amp; SOFTWARE</p><h3 class="fd font-bold mb-2">D-Robotics RDK X5 · ROS2 · Python</h3><p class="mu text-sm leading-relaxed">Onboard edge AI computer running the software stack on a ROS2 architecture.</p></div>
+      <div class="card p-6 rv" style="transition-delay:.1s"><p class="fm text-xs rd mb-2">04 · FLIGHT CONTROL</p><h3 class="fd font-bold mb-2">Pixhawk 2.4.8 · MAVLink</h3><p class="mu text-sm leading-relaxed">Flight controller connected to the onboard computer over MAVLink.</p></div>
+      <div class="card p-6 rv md:col-span-2"><p class="fm text-xs rd mb-2">05 · MECHANICAL</p><h3 class="fd font-bold mb-2">SolidWorks · 3D Printing</h3><p class="mu text-sm leading-relaxed">A custom vibration-isolated sensor mount, designed in SolidWorks and 3D printed.</p></div>
+    </div>
+    <div class="flex flex-wrap gap-2 mt-8 rv"><span class="tag">ROS2</span><span class="tag">Python</span><span class="tag">YOLOv8</span><span class="tag">D-Robotics RDK X5</span><span class="tag">Pixhawk 2.4.8</span><span class="tag">LiDAR</span><span class="tag">MAVLink</span><span class="tag">SolidWorks</span><span class="tag">3D Printing</span></div>
+  </div>
+</section>
+
+<!-- Closing -->
+<section class="border-t border-[#1f1f1f]">
+  <div class="max-w-5xl mx-auto px-6 py-24 text-center">
+    <h2 class="fd font-extrabold leading-tight mb-5 rv" style="font-size:clamp(1.9rem,4vw,2.9rem)">Let's talk <span class="rd">autonomy</span></h2>
+    <p class="mu text-sm mb-9 rv">ajinkyajawahire@gmail.com · +91 8600859387</p>
+    <div class="flex flex-wrap gap-3 justify-center rv">
+      <a href="mailto:ajinkyajawahire@gmail.com" class="btn b-r">Email me</a>
+      <a href="index.html" class="btn b-o">← Back to Portfolio</a>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-[#1f1f1f]">
+  <div class="max-w-5xl mx-auto px-6 py-8 flex flex-col sm:flex-row gap-3 justify-between items-center fm text-xs mu">
+    <span>© 2026 Ajinkya Jawahire</span><a href="index.html" class="hover:text-white">Portfolio</a>
+  </div>
+</footer>
+</main></div>
+
+<script>
+const S=document.getElementById('scroll');
+/* Scroll reveal (also lights up timeline nodes), header state, progress bar */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{root:S,threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+S.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('sc',S.scrollTop>40);document.getElementById('bar').style.width=S.scrollTop/(S.scrollHeight-S.clientHeight)*100+'%'},{passive:true});
+</script>
+</body>
+</html>

@@ -1,1318 +1,288 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ajinkya Jawahire – Aerospace Engineer specialising in autonomous UAV systems, robotics, edge AI, ROS2, and computer vision." />
-  <meta name="keywords" content="Aerospace Engineer, UAV, ROS2, YOLOv8, Edge AI, Robotics, SolidWorks, ANSYS, Autonomous Systems" />
-  <title>Ajinkya Jawahire | Aerospace Engineer</title>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Syne', 'sans-serif'],
-            mono:    ['DM Mono', 'monospace'],
-            body:    ['DM Sans', 'sans-serif'],
-          },
-          colors: {
-            void:       '#070707',
-            surface:    '#0d0d0d',
-            card:       '#111111',
-            border:     '#1c1c1c',
-            muted:      '#252525',
-            dim:        '#505050',
-            ghost:      '#808080',
-            silver:     '#b0b0b0',
-            ivory:      '#e6e6e6',
-            snow:       '#f2f2f2',
-            cyan:       '#00e5ff',
-            'cyan-dim': '#00b8cc',
-            'cyan-xs':  'rgba(0,229,255,0.06)',
-            amber:      '#f5a623',
-          },
-          keyframes: {
-            fadeUp:  { '0%': { opacity: 0, transform: 'translateY(30px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
-            fadeIn:  { '0%': { opacity: 0 },                                '100%': { opacity: 1 } },
-            scrollY: { '0%,100%': { transform: 'translateY(0)', opacity: 1 }, '50%': { transform: 'translateY(7px)', opacity: 0.3 } },
-            pulseRing: { '0%,100%': { opacity: 0.25 }, '50%': { opacity: 0.6 } },
-          },
-          animation: {
-            'fade-up':    'fadeUp 0.75s cubic-bezier(0.22,1,0.36,1) forwards',
-            'fade-in':    'fadeIn 0.6s ease forwards',
-            'scroll-y':   'scrollY 2.2s ease-in-out infinite',
-            'pulse-ring': 'pulseRing 3s ease-in-out infinite',
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    /* ─── Base ─────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { background: #070707; color: #e6e6e6; font-family: 'DM Sans', sans-serif; }
-
-    /* ─── Dot-grid background ───────────────────────── */
-    body {
-      background-color: #070707;
-      background-image: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px);
-      background-size: 26px 26px;
-      min-height: 100vh;
-      overflow: hidden; /* body never scrolls — scroll-root does */
-    }
-
-    /* ═══════════════════════════════════════════════════
-       BEZEL  —  Nothing.tech-style fixed device frame
-    ═══════════════════════════════════════════════════ */
-    #bezel {
-      position: fixed;
-      inset: 16px;
-      border-radius: 14px;
-      pointer-events: none;
-      z-index: 9999;
-
-      /* single clean dotted border */
-      border: 1px dashed rgba(255,255,255,0.10);
-    }
-
-    /* Four corner brackets — top-left */
-    #bezel::before {
-      content: '';
-      position: absolute;
-      top: -1px; left: -1px;
-      width: 22px; height: 22px;
-      border-top: 1.5px solid #00e5ff;
-      border-left: 1.5px solid #00e5ff;
-      border-radius: 4px 0 0 0;
-    }
-    /* bottom-right */
-    #bezel::after {
-      content: '';
-      position: absolute;
-      bottom: -1px; right: -1px;
-      width: 22px; height: 22px;
-      border-bottom: 1.5px solid #00e5ff;
-      border-right: 1.5px solid #00e5ff;
-      border-radius: 0 0 4px 0;
-    }
-    /* top-right */
-    #bezel-tr {
-      position: absolute;
-      top: -1px; right: -1px;
-      width: 22px; height: 22px;
-      border-top: 1.5px solid rgba(0,229,255,0.45);
-      border-right: 1.5px solid rgba(0,229,255,0.45);
-      border-radius: 0 4px 0 0;
-    }
-    /* bottom-left */
-    #bezel-bl {
-      position: absolute;
-      bottom: -1px; left: -1px;
-      width: 22px; height: 22px;
-      border-bottom: 1.5px solid rgba(0,229,255,0.45);
-      border-left: 1.5px solid rgba(0,229,255,0.45);
-      border-radius: 0 0 0 4px;
-    }
-
-    /* subtle pulsing glow on the two cyan corners */
-    #bezel::before, #bezel::after {
-      animation: pulseRing 3s ease-in-out infinite;
-    }
-
-    /* status dot — top-centre like a camera notch */
-    #bezel-dot {
-      position: absolute;
-      top: 10px; left: 50%;
-      transform: translateX(-50%);
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: rgba(0,229,255,0.6);
-      box-shadow: 0 0 8px rgba(0,229,255,0.5);
-      animation: pulseRing 2s ease-in-out infinite;
-    }
-
-    /* ─── Scrollable content layer ──────────────────── */
-    #scroll-root {
-      position: fixed;
-      inset: 16px;
-      border-radius: 14px;
-      overflow-y: auto;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-      z-index: 1;
-    }
-    #scroll-root::-webkit-scrollbar { width: 3px; }
-    #scroll-root::-webkit-scrollbar-track { background: transparent; }
-    #scroll-root::-webkit-scrollbar-thumb { background: #252525; border-radius: 2px; }
-    #scroll-root::-webkit-scrollbar-thumb:hover { background: rgba(0,229,255,0.3); }
-
-    /* ─── Progress bar ──────────────────────────────── */
-    #progress-bar {
-      position: fixed;
-      top: 0; left: 0;
-      height: 1.5px;
-      background: linear-gradient(90deg, #00e5ff, rgba(0,229,255,0.4));
-      z-index: 99999;
-      width: 0%;
-      box-shadow: 0 0 6px rgba(0,229,255,0.5);
-      transition: width 0.08s linear;
-    }
-
-    /* ─── Navbar ───────────────────────────────────── */
-    #navbar {
-      transition: background 0.4s ease, border-color 0.4s ease;
-    }
-    #navbar.scrolled {
-      background: rgba(7,7,7,0.94) !important;
-      border-bottom-color: #1c1c1c !important;
-      backdrop-filter: blur(22px);
-    }
-
-    /* ─── Hero ─────────────────────────────────────── */
-    .hero-overlay {
-      background: linear-gradient(135deg,
-        rgba(7,7,7,0.90) 0%,
-        rgba(0,229,255,0.025) 50%,
-        rgba(7,7,7,0.96) 100%);
-    }
-    .glow-cyan  { text-shadow: 0 0 28px rgba(0,229,255,0.4), 0 0 70px rgba(0,229,255,0.12); }
-    .glow-box   { box-shadow: 0 0 0 1px rgba(0,229,255,0.12), 0 4px 28px rgba(0,229,255,0.07); }
-
-    /* ─── Buttons ───────────────────────────────────── */
-    .btn-cyan {
-      background: transparent;
-      border: 1px solid #00e5ff;
-      color: #00e5ff;
-      transition: background 0.22s, box-shadow 0.22s, transform 0.18s;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .btn-cyan:hover {
-      background: rgba(0,229,255,0.09);
-      box-shadow: 0 0 20px rgba(0,229,255,0.22);
-      transform: translateY(-1px);
-    }
-    .btn-white {
-      background: #e6e6e6; color: #070707;
-      border: 1px solid #e6e6e6;
-      transition: background 0.22s, transform 0.18s;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .btn-white:hover { background: #fff; transform: translateY(-1px); }
-
-    /* ─── Reveal animations ─────────────────────────── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1),
-                  transform 0.8s cubic-bezier(0.22,1,0.36,1);
-    }
-    .reveal.visible { opacity: 1; transform: none; }
-    .reveal-delay-1 { transition-delay: 0.10s; }
-    .reveal-delay-2 { transition-delay: 0.20s; }
-    .reveal-delay-3 { transition-delay: 0.30s; }
-    .reveal-delay-4 { transition-delay: 0.40s; }
-    .reveal-delay-5 { transition-delay: 0.50s; }
-
-    /* ─── Project cards ─────────────────────────────── */
-    .project-card {
-      background: #111111;
-      border: 1px solid #1c1c1c;
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.35s cubic-bezier(0.22,1,0.36,1),
-                  border-color 0.3s, box-shadow 0.35s;
-    }
-    .project-card:hover {
-      transform: translateY(-5px) scale(1.012);
-      border-color: rgba(0,229,255,0.28);
-      box-shadow: 0 14px 44px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,229,255,0.08);
-    }
-    .project-card .overlay {
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      background: linear-gradient(to top, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.18) 60%, transparent 100%);
-    }
-    .project-card:hover .overlay { opacity: 1; }
-    .project-card .view-btn {
-      opacity: 0; transform: translateY(10px);
-      transition: opacity 0.3s ease 0.05s, transform 0.3s ease 0.05s;
-    }
-    .project-card:hover .view-btn { opacity: 1; transform: none; }
-
-    /* ─── Skill chips ───────────────────────────────── */
-    .skill-chip {
-      background: #111111;
-      border: 1px solid #1c1c1c;
-      border-radius: 7px;
-      transition: border-color 0.22s, background 0.22s, transform 0.18s;
-    }
-    .skill-chip:hover {
-      border-color: rgba(0,229,255,0.3);
-      background: rgba(0,229,255,0.035);
-      transform: translateY(-2px);
-    }
-
-    /* ─── Timeline ──────────────────────────────────── */
-    .timeline-line {
-      position: absolute;
-      left: 11px; top: 0; bottom: 0; width: 1px;
-      background: linear-gradient(to bottom, transparent, #1c1c1c 10%, #1c1c1c 90%, transparent);
-    }
-    .timeline-dot {
-      width: 9px; height: 9px;
-      background: #00e5ff; border-radius: 50%;
-      flex-shrink: 0; margin-top: 7px;
-      box-shadow: 0 0 9px rgba(0,229,255,0.55);
-    }
-
-    /* ─── Form ──────────────────────────────────────── */
-    .form-input {
-      background: #111111;
-      border: 1px solid #1c1c1c;
-      color: #e6e6e6;
-      border-radius: 8px;
-      outline: none;
-      width: 100%;
-      font-family: 'DM Sans', sans-serif;
-      transition: border-color 0.22s, box-shadow 0.22s;
-    }
-    .form-input::placeholder { color: #505050; }
-    .form-input:focus { border-color: rgba(0,229,255,0.45); box-shadow: 0 0 0 3px rgba(0,229,255,0.06); }
-
-    /* ─── Modal ─────────────────────────────────────── */
-    #modal-overlay {
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,0.88);
-      z-index: 99998;
-      display: flex; align-items: center; justify-content: center;
-      padding: 24px;
-      backdrop-filter: blur(10px);
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.28s ease;
-    }
-    #modal-overlay.open { opacity: 1; pointer-events: all; }
-    #modal-box {
-      background: #0d0d0d;
-      border: 1px solid #1c1c1c;
-      border-radius: 12px;
-      max-width: 700px; width: 100%;
-      max-height: 86vh; overflow-y: auto;
-      transform: translateY(22px) scale(0.97);
-      transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
-    }
-    #modal-overlay.open #modal-box { transform: none; }
-    #modal-box::-webkit-scrollbar { width: 3px; }
-    #modal-box::-webkit-scrollbar-thumb { background: #252525; }
-
-    /* ─── Hamburger ─────────────────────────────────── */
-    .ham-line {
-      display: block; height: 1.5px;
-      background: #e6e6e6; border-radius: 1px;
-      transition: transform 0.28s ease, opacity 0.28s ease, width 0.28s ease;
-    }
-    #ham-btn.open .ham-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    #ham-btn.open .ham-line:nth-child(2) { opacity: 0; }
-    #ham-btn.open .ham-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* ─── Mobile drawer ─────────────────────────────── */
-    #mobile-nav {
-      position: fixed;
-      top: 0; right: 0; bottom: 0;
-      width: min(300px, 78vw);
-      background: rgba(9,9,9,0.97);
-      border-left: 1px solid #1c1c1c;
-      z-index: 9997;
-      transform: translateX(100%);
-      transition: transform 0.38s cubic-bezier(0.22,1,0.36,1);
-      padding: 80px 28px 28px;
-      backdrop-filter: blur(24px);
-    }
-    #mobile-nav.open { transform: translateX(0); }
-
-    /* ─── Orbit rings (hero) ────────────────────────── */
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .orbit-ring {
-      border-radius: 50%;
-      border: 1px dotted rgba(0,229,255,0.08);
-      animation: spin 32s linear infinite;
-    }
-    .orbit-ring-rev { animation-direction: reverse; animation-duration: 50s; }
-    .orbit-ring-slow { animation-duration: 70s; }
-
-    /* ─── Cursor glow ───────────────────────────────── */
-    #cursor-glow {
-      position: fixed; width: 280px; height: 280px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0,229,255,0.032) 0%, transparent 70%);
-      pointer-events: none; z-index: 9990;
-      transform: translate(-50%,-50%);
-      transition: left 0.12s ease, top 0.12s ease;
-    }
-
-    /* ─── Typography helpers ─────────────────────────── */
-    .section-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #00e5ff;
-    }
-    .tag-pill {
-      font-family: 'DM Mono', monospace;
-      font-size: 10px; letter-spacing: 0.04em;
-      background: rgba(0,229,255,0.055);
-      border: 1px solid rgba(0,229,255,0.14);
-      color: #00e5ff;
-      border-radius: 4px; padding: 2px 8px;
-      display: inline-block;
-    }
-    .nav-link {
-      position: relative; color: #808080;
-      font-size: 12.5px; letter-spacing: 0.06em;
-      transition: color 0.2s;
-    }
-    .nav-link::after {
-      content: ''; position: absolute;
-      bottom: -2px; left: 0;
-      height: 1px; width: 0;
-      background: #00e5ff;
-      transition: width 0.22s ease;
-    }
-    .nav-link:hover { color: #e6e6e6; }
-    .nav-link:hover::after { width: 100%; }
-
-    .social-btn {
-      border: 1px solid #1c1c1c; border-radius: 8px; padding: 10px;
-      display: inline-flex; align-items: center; justify-content: center;
-      transition: border-color 0.22s, background 0.22s, transform 0.18s;
-    }
-    .social-btn:hover {
-      border-color: rgba(0,229,255,0.28);
-      background: rgba(0,229,255,0.05);
-      transform: translateY(-2px);
-    }
-    .stat-card {
-      background: #111111; border: 1px solid #1c1c1c; border-radius: 8px;
-      transition: border-color 0.22s;
-    }
-    .stat-card:hover { border-color: rgba(0,229,255,0.18); }
-    .divider { border-top: 1px solid #1c1c1c; }
-    hr { border-top: 1px solid #1c1c1c; border-bottom: none; }
-
-    /* ─── Photo frame ───────────────────────────────── */
-    .photo-frame {
-      border: 1px solid #1c1c1c; border-radius: 10px; overflow: hidden;
-      position: relative;
-    }
-    .photo-frame::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(0,229,255,0.035) 0%, transparent 55%);
-      pointer-events: none;
-    }
-
-    /* ─── Competency label badges ───────────────────── */
-    .level-badge {
-      font-family: 'DM Mono', monospace;
-      font-size: 10px; letter-spacing: 0.04em;
-      border-radius: 3px; padding: 2px 7px;
-    }
-    .level-advanced    { background: rgba(0,229,255,0.12); color: #00e5ff;   border: 1px solid rgba(0,229,255,0.22); }
-    .level-intermediate{ background: rgba(255,255,255,0.06); color: #b0b0b0; border: 1px solid rgba(255,255,255,0.10); }
-    .level-familiar    { background: rgba(255,166,0,0.08);  color: #f5a623;  border: 1px solid rgba(245,166,35,0.18); }
-
-    /* focus rings */
-    a:focus-visible, button:focus-visible {
-      outline: 1.5px solid #00e5ff; outline-offset: 3px; border-radius: 3px;
-    }
-
-    /* ─── Responsive: hide bezel on very small screens ─ */
-    @media (max-width: 480px) {
-      #bezel { inset: 8px; border-radius: 10px; }
-      #scroll-root { inset: 8px; border-radius: 10px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajinkya Jawahire | Aerospace Engineer</title>
+<meta name="description" content="Ajinkya Jawahire, Aerospace Engineering graduate building autonomous UAV systems with robotics, computer vision and edge AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--bg:#060606;--tx:#f2f2f2;--mu:#8a8a8a;--dm:#555;--bd:#1f1f1f;--rd:#ff2d2d}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif}
+body{margin:0;overflow:hidden;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px}
+.fd{font-family:Syne,sans-serif}.fm{font-family:'DM Mono',monospace}
+.mu{color:var(--mu)}.rd{color:var(--rd)}
+/* Bezel: fixed dotted device frame; content scrolls inside it */
+#bezel{position:fixed;inset:14px;border:1.5px dotted rgba(255,255,255,.17);border-radius:16px;pointer-events:none;z-index:50}
+#bezel i{position:absolute;width:14px;height:14px;border:2px solid var(--rd)}
+#bezel i:nth-child(1){top:-2px;left:-2px;border-width:2px 0 0 2px;border-radius:7px 0 0 0}
+#bezel i:nth-child(2){top:-2px;right:-2px;border-width:2px 2px 0 0;border-radius:0 7px 0 0}
+#bezel i:nth-child(3){bottom:-2px;left:-2px;border-width:0 0 2px 2px;border-radius:0 0 0 7px}
+#bezel i:nth-child(4){bottom:-2px;right:-2px;border-width:0 2px 2px 0;border-radius:0 0 7px 0}
+#bezel b{position:absolute;top:-3px;left:50%;width:44px;height:5px;margin-left:-22px;background:var(--bg);border-radius:0 0 6px 6px}
+#scroll{position:fixed;inset:14px;border-radius:16px;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;overscroll-behavior:contain}
+#scroll::-webkit-scrollbar{width:3px}#scroll::-webkit-scrollbar-thumb{background:#2a2a2a}
+#bar{position:fixed;top:14px;left:14px;height:2px;width:0;background:var(--rd);z-index:60;border-radius:2px}
+@media(max-width:560px){#bezel,#scroll{inset:7px;border-radius:12px}#bar{top:7px;left:7px}}
+#nav{position:fixed;top:14px;left:14px;right:14px;z-index:40;border-radius:16px 16px 0 0;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+#nav.sc{background:rgba(6,6,6,.88);backdrop-filter:blur(16px);border-color:var(--bd)}
+@media(max-width:560px){#nav{top:7px;left:7px;right:7px}}
+.nl{font:400 12px 'DM Mono',monospace;letter-spacing:.06em;color:var(--mu);transition:color .2s}
+.nl:hover,.nl.on{color:#fff}.nl.on{box-shadow:0 2px 0 var(--rd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 12px 'DM Mono',monospace;letter-spacing:.08em;padding:12px 24px;border-radius:8px;transition:transform .2s,background .2s,border-color .2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.b-r{background:var(--rd);color:#fff;border:1px solid var(--rd)}.b-r:hover{background:#ff4747}
+.b-o{border:1px solid #333;color:#fff;background:transparent}.b-o:hover{border-color:#fff}
+.lbl{font:400 10.5px 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--rd)}
+.tag{font:400 10px 'DM Mono',monospace;border:1px solid #2a2a2a;color:#a8a8a8;padding:2px 8px;border-radius:4px;display:inline-block}
+.card{background:#0b0b0b;border:1px solid var(--bd);border-radius:12px;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:#3a3a3a}
+.pill{font:400 11px 'DM Mono',monospace;letter-spacing:.04em;border:1px solid var(--bd);color:var(--mu);padding:9px 16px;border-radius:999px;background:transparent;cursor:pointer;transition:all .2s;white-space:nowrap}
+.pill:hover{color:#fff;border-color:#444}.pill.on{background:var(--rd);border-color:var(--rd);color:#fff}
+.proj{animation:fi .45s ease both;cursor:pointer}.off{display:none}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tile{aspect-ratio:16/9;border-radius:11px 11px 0 0;display:flex;align-items:flex-end;justify-content:space-between;padding:16px;background:linear-gradient(135deg,#141414,#080808);background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px;border-bottom:1px solid var(--bd)}
+.tile span:first-child{font:800 44px Syne,sans-serif;color:#fff;opacity:.9;line-height:1}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;transform:none}
+.chip{background:#0b0b0b;border:1px solid var(--bd);border-radius:8px;padding:14px 16px;transition:border-color .2s,transform .2s}
+.chip:hover{border-color:#3a3a3a;transform:translateY(-2px)}
+.lv{font:400 10px 'DM Mono',monospace;padding:2px 8px;border-radius:4px;border:1px solid #333;color:#bbb}
+.lv.a{border-color:var(--rd);color:var(--rd)}
+.in-f{width:100%;background:#0b0b0b;border:1px solid var(--bd);border-radius:8px;color:#fff;padding:12px 14px;font:400 14px 'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+.in-f:focus{border-color:var(--rd)}.in-f::placeholder{color:#555}
+#mo{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:90;display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;pointer-events:none;transition:opacity .25s}
+#mo.open{opacity:1;pointer-events:auto}
+#mb{background:#0a0a0a;border:1px solid #262626;border-radius:14px;max-width:600px;width:100%;max-height:85vh;overflow:auto;padding:28px;transform:translateY(18px);transition:transform .3s}
+#mo.open #mb{transform:none}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(300px,80vw);background:#080808;border-left:1px solid var(--bd);z-index:80;padding:84px 28px;transform:translateX(100%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#dr.open{transform:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rd);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
-<body class="bg-void text-ivory">
+<body>
+<div id="bar"></div>
+<div id="bezel" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
 
-  <!-- Progress bar -->
-  <div id="progress-bar"></div>
-
-  <!-- Cursor glow -->
-  <div id="cursor-glow" aria-hidden="true"></div>
-
-  <!-- ═══════════════ BEZEL FRAME ═══════════════ -->
-  <div id="bezel" aria-hidden="true">
-    <div id="bezel-tr"></div>
-    <div id="bezel-bl"></div>
-    <div id="bezel-dot"></div>
-  </div>
-
-  <!-- Mobile overlay -->
-  <div id="mobile-overlay"
-       class="fixed inset-0 bg-black/50 z-[9996] opacity-0 pointer-events-none transition-opacity duration-300"
-       onclick="closeMobileNav()"></div>
-
-  <!-- Mobile drawer -->
-  <nav id="mobile-nav" aria-label="Mobile navigation">
-    <div class="section-label mb-10">Navigation</div>
-    <ul class="space-y-7">
-      <li><a href="#about"      class="font-display text-2xl font-bold text-ivory hover:text-cyan transition-colors" onclick="closeMobileNav()">About</a></li>
-      <li><a href="#projects"   class="font-display text-2xl font-bold text-ivory hover:text-cyan transition-colors" onclick="closeMobileNav()">Projects</a></li>
-      <li><a href="#skills"     class="font-display text-2xl font-bold text-ivory hover:text-cyan transition-colors" onclick="closeMobileNav()">Skills</a></li>
-      <li><a href="#experience" class="font-display text-2xl font-bold text-ivory hover:text-cyan transition-colors" onclick="closeMobileNav()">Education</a></li>
-      <li><a href="#contact"    class="font-display text-2xl font-bold text-ivory hover:text-cyan transition-colors" onclick="closeMobileNav()">Contact</a></li>
-    </ul>
-    <div class="mt-10 pt-8 border-t border-border">
-      <a href="mailto:ajinkyajawahire@gmail.com" class="btn-cyan font-mono text-xs tracking-widest py-3 px-6 rounded-md">Get in Touch</a>
-    </div>
-  </nav>
-
-  <!-- Modal -->
-  <div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleModalClick(event)">
-    <div id="modal-box" class="p-7 sm:p-9">
-      <button onclick="closeModal()" class="mb-6 section-label hover:text-snow transition-colors flex items-center gap-2">
-        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-          <path d="M6.5 1L1 6.5m0 0l5.5 5.5M1 6.5h11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Back
-      </button>
-      <div id="modal-content"></div>
+<!-- Header -->
+<header id="nav">
+  <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#hero" class="fd font-extrabold text-lg">AJ<span class="rd">.</span></a>
+    <nav class="hidden md:flex items-center gap-7" aria-label="Primary">
+      <a class="nl" href="#about">About</a><a class="nl" href="#projects">Projects</a><a class="nl" href="#skills">Skills</a><a class="nl" href="#education">Education</a><a class="nl" href="#contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="robotics.html" class="btn b-r hidden md:inline-flex" style="padding:9px 18px">Robotics Journey →</a>
+      <button id="hb" class="md:hidden fm text-xs border border-[#333] rounded-md px-3 py-2" aria-label="Open menu" onclick="dr()">MENU</button>
     </div>
   </div>
+</header>
+<div id="dr">
+  <p class="lbl mb-8">Navigate</p>
+  <ul class="space-y-6 fd text-2xl font-bold">
+    <li><a href="#about" onclick="dr()">About</a></li><li><a href="#projects" onclick="dr()">Projects</a></li><li><a href="#skills" onclick="dr()">Skills</a></li><li><a href="#education" onclick="dr()">Education</a></li><li><a href="#contact" onclick="dr()">Contact</a></li>
+  </ul>
+  <a href="robotics.html" class="btn b-r mt-10 w-full">Robotics Journey →</a>
+</div>
 
-  <!-- ═══════════════ SCROLL ROOT ═══════════════ -->
-  <div id="scroll-root">
+<!-- Project modal -->
+<div id="mo" role="dialog" aria-modal="true" aria-labelledby="mt" onclick="if(event.target===this)cm()">
+  <div id="mb"><button class="lbl mb-5" onclick="cm()">← Close</button><div id="mc"></div></div>
+</div>
 
-    <!-- ════════════════ NAVBAR ════════════════ -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-[9995] border-b border-transparent" style="top:16px;">
-      <div class="max-w-5xl mx-auto px-6 lg:px-10 flex items-center justify-between h-15" style="height:60px;">
+<div id="scroll"><main>
 
-        <a href="#hero" class="font-display font-extrabold text-base text-snow tracking-tight hover:text-cyan transition-colors">
-          AJ<span class="text-cyan">.</span>
-        </a>
+<!-- Hero -->
+<section id="hero" class="relative flex flex-col justify-center" style="min-height:calc(100vh - 28px);padding-top:64px">
+  <div class="max-w-5xl mx-auto px-6 w-full py-20">
+    <p class="fm text-xs mu mb-7 rv"><span class="inline-block w-2 h-2 rounded-full mr-2" style="background:var(--rd)"></span>Aerospace Engineering graduate · B.Tech 2026</p>
+    <h1 class="fd font-extrabold leading-[.95] mb-6 rv" style="font-size:clamp(2.8rem,9vw,6rem)">Ajinkya<br>Jawahire</h1>
+    <p class="fd font-semibold mb-3 rv" style="font-size:clamp(1rem,2.4vw,1.4rem);transition-delay:.1s">Aerospace Engineer | Autonomous UAV Systems &amp; Robotics</p>
+    <p class="mu max-w-xl leading-relaxed mb-10 rv" style="transition-delay:.2s">Building intelligent autonomous systems at the intersection of aerospace, robotics, and edge AI.</p>
+    <div class="flex flex-wrap gap-3 rv" style="transition-delay:.3s">
+      <a href="robotics.html" class="btn b-r">Robotics Journey →</a>
+      <a href="#projects" class="btn b-o">Explore Projects</a>
+      <a href="#contact" class="btn b-o">Contact</a>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 mu" aria-hidden="true">
+    <span class="fm text-[10px] tracking-[.25em]">SCROLL</span>
+    <span class="block w-px h-8" style="background:linear-gradient(var(--rd),transparent)"></span>
+  </div>
+</section>
 
-        <nav class="hidden md:flex items-center gap-8" aria-label="Primary navigation">
-          <a href="#about"      class="nav-link font-mono">About</a>
-          <a href="#projects"   class="nav-link font-mono">Projects</a>
-          <a href="#skills"     class="nav-link font-mono">Skills</a>
-          <a href="#experience" class="nav-link font-mono">Education</a>
-          <a href="#contact"    class="nav-link font-mono">Contact</a>
-        </nav>
-
-        <div class="flex items-center gap-4">
-          <a href="mailto:ajinkyajawahire@gmail.com"
-             class="hidden md:inline-flex btn-cyan font-mono text-xs tracking-widest py-2 px-5 rounded-md">
-            Hire Me
-          </a>
-          <button id="ham-btn" onclick="toggleMobileNav()" class="md:hidden flex flex-col gap-[5px] w-8 p-1" aria-label="Open menu">
-            <span class="ham-line w-full"></span>
-            <span class="ham-line w-3/4 self-end"></span>
-            <span class="ham-line w-full"></span>
-          </button>
-        </div>
-
+<!-- About -->
+<section id="about" class="border-t border-[#1f1f1f]">
+  <div class="max-w-5xl mx-auto px-6 py-24 grid lg:grid-cols-5 gap-12">
+    <div class="lg:col-span-2 rv">
+      <!-- Replace this placeholder with a real photo: <img src="photo.jpg" alt="Ajinkya Jawahire" class="w-full h-full object-cover"> -->
+      <div class="card flex items-center justify-center fd font-extrabold text-6xl mu max-w-xs" style="aspect-ratio:4/5;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:16px 16px" aria-label="Photo placeholder">AJ<span class="rd">.</span></div>
+    </div>
+    <div class="lg:col-span-3">
+      <p class="lbl mb-4 rv">01 — About</p>
+      <h2 class="fd font-extrabold leading-tight mb-8 rv" style="font-size:clamp(1.9rem,4vw,2.9rem)">Where aerospace<br>meets <span class="rd">autonomy</span></h2>
+      <div class="space-y-4 leading-relaxed text-[15px] mu rv">
+        <p>I am an Aerospace Engineering graduate focused on building intelligent autonomous systems that combine robotics, computer vision, embedded computing, and UAV technology.</p>
+        <p>Rather than limiting myself to theoretical coursework, I have concentrated on developing practical engineering systems where hardware, software, and artificial intelligence must work together in real-world conditions. My work includes designing and fabricating UAV platforms, deploying real-time object detection models on edge AI hardware, integrating LiDAR-based obstacle avoidance systems, and exploring ROS2-based robotic architectures.</p>
+        <p>I am particularly interested in the intersection of aerospace, robotics, autonomy, and embedded AI. My goal is to contribute to next-generation autonomous vehicles and intelligent robotic systems.</p>
       </div>
-    </header>
+      <a href="robotics.html" class="btn b-o mt-8 rv">Read the Robotics Journey →</a>
+    </div>
+  </div>
+</section>
 
-    <!-- ════════════════ HERO ════════════════ -->
-    <section id="hero" class="relative min-h-screen flex flex-col justify-center overflow-hidden" style="padding-top:60px;">
+<!-- Projects -->
+<section id="projects" class="border-t border-[#1f1f1f]">
+  <div class="max-w-5xl mx-auto px-6 py-24">
+    <p class="lbl mb-4 rv">02 — Work</p>
+    <h2 class="fd font-extrabold leading-tight mb-8 rv" style="font-size:clamp(1.9rem,4vw,2.9rem)">Selected <span class="rd">projects</span></h2>
+    <div class="flex gap-2 overflow-x-auto pb-3 mb-8 rv" role="group" aria-label="Filter projects" id="pills">
+      <button class="pill on" data-f="all" aria-pressed="true">All</button>
+      <button class="pill" data-f="uav" aria-pressed="false">UAV Systems</button>
+      <button class="pill" data-f="ai" aria-pressed="false">Edge AI &amp; Computer Vision</button>
+      <button class="pill" data-f="cfd" aria-pressed="false">Aerodynamics / CFD</button>
+      <button class="pill" data-f="lead" aria-pressed="false">Leadership</button>
+    </div>
+    <div class="grid md:grid-cols-2 gap-5" id="grid">
+      <article class="card proj" data-c="uav|ai" onclick="om(0)" tabindex="0" onkeydown="if(event.key==='Enter')om(0)">
+        <div class="tile"><span>01</span><span class="fm text-[10px] mu">UAV · EDGE AI</span></div>
+        <div class="p-6"><div class="flex flex-wrap gap-2 mb-3"><span class="tag">ROS2</span><span class="tag">YOLOv8</span><span class="tag">LiDAR</span><span class="tag">RDK X5</span></div>
+        <h3 class="fd font-bold text-lg mb-2">Onboard Object Detection &amp; Avoidance Using Edge AI and Monocular Vision with LiDAR Support</h3>
+        <p class="mu text-sm leading-relaxed">A complete autonomous UAV platform with real-time YOLOv8 detection (~30–38 FPS) and LiDAR-assisted obstacle avoidance.</p>
+        <p class="fm text-xs rd mt-4">View details →</p></div>
+      </article>
+      <article class="card proj" data-c="uav|cfd" onclick="om(1)" tabindex="0" onkeydown="if(event.key==='Enter')om(1)">
+        <div class="tile"><span>02</span><span class="fm text-[10px] mu">UAV · AERODYNAMICS</span></div>
+        <div class="p-6"><div class="flex flex-wrap gap-2 mb-3"><span class="tag">SolidWorks</span><span class="tag">ANSYS Fluent</span><span class="tag">XFLR5</span><span class="tag">3D Printing</span></div>
+        <h3 class="fd font-bold text-lg mb-2">Enhanced Lift Airfoil-Shaped Quadcopter Drone</h3>
+        <p class="mu text-sm leading-relaxed">An airfoil-shaped UAV structure, designed and fabricated to explore lifting-body benefits in multirotor platforms.</p>
+        <p class="fm text-xs rd mt-4">View details →</p></div>
+      </article>
+      <article class="card proj" data-c="cfd" onclick="om(2)" tabindex="0" onkeydown="if(event.key==='Enter')om(2)">
+        <div class="tile"><span>03</span><span class="fm text-[10px] mu">CFD</span></div>
+        <div class="p-6"><div class="flex flex-wrap gap-2 mb-3"><span class="tag">ANSYS Fluent</span><span class="tag">SolidWorks</span></div>
+        <h3 class="fd font-bold text-lg mb-2">CFD Analysis of Airfoil-Based UAV Configurations</h3>
+        <p class="mu text-sm leading-relaxed">CFD studies on UAV airfoil configurations, with pressure and velocity contours used to evaluate aerodynamic performance.</p>
+        <p class="fm text-xs rd mt-4">View details →</p></div>
+      </article>
+      <article class="card proj" data-c="lead" onclick="om(3)" tabindex="0" onkeydown="if(event.key==='Enter')om(3)">
+        <div class="tile"><span>★</span><span class="fm text-[10px] mu">LEADERSHIP</span></div>
+        <div class="p-6"><div class="flex flex-wrap gap-2 mb-3"><span class="tag">Chess</span><span class="tag">Captain</span><span class="tag">National Level</span></div>
+        <h3 class="fd font-bold text-lg mb-2">Chess Captain &amp; National-Level Player</h3>
+        <p class="mu text-sm leading-relaxed">Team leadership and national-level competition, built on strategic thinking and decision-making under pressure.</p>
+        <p class="fm text-xs rd mt-4">View details →</p></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-      <!-- Background image -->
-      <div class="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1534430480872-3498386e7856?w=1800&auto=format&fit=crop&q=75"
-          alt="UAV autonomous flight"
-          class="w-full h-full object-cover opacity-20"
-          loading="eager"
-        />
-        <div class="hero-overlay absolute inset-0"></div>
-        <div class="absolute inset-0" style="background:radial-gradient(ellipse 75% 75% at 50% 55%, transparent 25%, #070707 100%);"></div>
+<!-- Skills -->
+<section id="skills" class="border-t border-[#1f1f1f]">
+  <div class="max-w-5xl mx-auto px-6 py-24">
+    <p class="lbl mb-4 rv">03 — Skills</p>
+    <h2 class="fd font-extrabold leading-tight mb-12 rv" style="font-size:clamp(1.9rem,4vw,2.9rem)">Tools &amp; <span class="rd">technology</span></h2>
+    <div class="space-y-9">
+      <div class="rv"><p class="fm text-xs mu tracking-widest uppercase mb-3">Design &amp; Simulation</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3"><div class="chip fd font-semibold text-sm">SolidWorks</div><div class="chip fd font-semibold text-sm">ANSYS Fluent</div><div class="chip fd font-semibold text-sm">XFLR5</div><div class="chip fd font-semibold text-sm">CATIA</div></div></div>
+      <div class="rv"><p class="fm text-xs mu tracking-widest uppercase mb-3">Autonomy &amp; AI</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3"><div class="chip fd font-semibold text-sm">ROS2</div><div class="chip fd font-semibold text-sm">YOLOv8</div><div class="chip fd font-semibold text-sm">Python</div><div class="chip fd font-semibold text-sm">MAVLink</div></div></div>
+      <div class="rv"><p class="fm text-xs mu tracking-widest uppercase mb-3">Hardware &amp; Fabrication</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3"><div class="chip fd font-semibold text-sm">D-Robotics RDK X5</div><div class="chip fd font-semibold text-sm">Pixhawk 2.4.8</div><div class="chip fd font-semibold text-sm">LiDAR</div><div class="chip fd font-semibold text-sm">3D Printing</div></div></div>
+    </div>
+    <p class="fm text-xs mu tracking-widest uppercase mt-14 mb-4 rv">Core Competencies</p>
+    <div class="grid sm:grid-cols-2 gap-3 rv">
+      <div class="chip flex justify-between items-center"><span class="text-sm">SolidWorks</span><span class="lv a">Advanced</span></div>
+      <div class="chip flex justify-between items-center"><span class="text-sm">ANSYS Fluent</span><span class="lv">Intermediate</span></div>
+      <div class="chip flex justify-between items-center"><span class="text-sm">Python</span><span class="lv">Intermediate</span></div>
+      <div class="chip flex justify-between items-center"><span class="text-sm">ROS2</span><span class="lv">Familiar</span></div>
+      <div class="chip flex justify-between items-center"><span class="text-sm">YOLOv8</span><span class="lv">Intermediate</span></div>
+      <div class="chip flex justify-between items-center"><span class="text-sm">CATIA</span><span class="lv">Familiar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Education & Achievements -->
+<section id="education" class="border-t border-[#1f1f1f]">
+  <div class="max-w-5xl mx-auto px-6 py-24">
+    <p class="lbl mb-4 rv">04 — Background</p>
+    <h2 class="fd font-extrabold leading-tight mb-12 rv" style="font-size:clamp(1.9rem,4vw,2.9rem)">Education &amp; <span class="rd">achievements</span></h2>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="card p-7 rv"><p class="fm text-xs mu mb-3">EDUCATION · GRADUATED 2026</p><h3 class="fd font-bold text-xl mb-2">B.Tech Aerospace Engineering</h3><p class="mu text-sm">MIT ADT University</p></div>
+      <div class="card p-7 rv" style="transition-delay:.1s"><p class="fm text-xs mu mb-3">ACHIEVEMENTS</p><h3 class="fd font-bold text-xl mb-3">Chess</h3>
+        <ul class="space-y-2 text-sm mu"><li><span class="rd">▹</span> Chess Team Captain</li><li><span class="rd">▹</span> National-level chess achievements</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="border-t border-[#1f1f1f]">
+  <div class="max-w-5xl mx-auto px-6 py-24">
+    <p class="lbl mb-4 rv">05 — Contact</p>
+    <h2 class="fd font-extrabold leading-tight mb-4 rv" style="font-size:clamp(1.9rem,4vw,2.9rem)">Let's build something <span class="rd">that flies</span></h2>
+    <p class="mu max-w-md text-sm leading-relaxed mb-12 rv">Open to roles, internships and collaborations in autonomous systems, robotics and aerospace.</p>
+    <div class="grid lg:grid-cols-2 gap-12">
+      <!-- Opens the visitor's email app with the message filled in -->
+      <form class="space-y-4 rv" onsubmit="send(event)">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input class="in-f" name="n" placeholder="Your name" required aria-label="Name">
+          <input class="in-f" name="e" type="email" placeholder="Your email" required aria-label="Email">
+        </div>
+        <input class="in-f" name="s" placeholder="Subject" aria-label="Subject">
+        <textarea class="in-f resize-none" name="m" rows="5" placeholder="Your message" required aria-label="Message"></textarea>
+        <button class="btn b-r w-full" type="submit">Send via email →</button>
+      </form>
+      <div class="space-y-5 rv">
+        <a href="mailto:ajinkyajawahire@gmail.com" class="card block p-5"><p class="fm text-xs mu mb-1">EMAIL</p><p class="text-sm">ajinkyajawahire@gmail.com</p></a>
+        <a href="tel:+918600859387" class="card block p-5"><p class="fm text-xs mu mb-1">PHONE</p><p class="text-sm">+91 8600859387</p></a>
+        <a href="robotics.html" class="card block p-5"><p class="fm text-xs rd mb-1">NEXT</p><p class="text-sm">Robotics Journey →</p></a>
       </div>
-
-      <!-- Orbit rings decoration -->
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0" aria-hidden="true">
-        <div class="orbit-ring absolute" style="width:460px;height:460px;top:-230px;left:-230px;"></div>
-        <div class="orbit-ring orbit-ring-rev absolute" style="width:700px;height:700px;top:-350px;left:-350px;"></div>
-        <div class="orbit-ring orbit-ring-slow absolute" style="width:980px;height:980px;top:-490px;left:-490px;"></div>
-      </div>
-
-      <!-- Hero content -->
-      <div class="relative z-10 max-w-5xl mx-auto px-6 lg:px-10 py-24">
-
-        <p class="section-label mb-6 reveal">01 — Introduction</p>
-
-        <h1 class="font-display font-extrabold leading-[0.93] text-snow mb-6 reveal reveal-delay-1"
-            style="font-size:clamp(2.8rem,8vw,5.5rem);">
-          Ajinkya<br/>
-          <span class="text-cyan glow-cyan">Jawahire</span>
-        </h1>
-
-        <p class="font-display font-semibold text-silver mb-3 reveal reveal-delay-2"
-           style="font-size:clamp(1rem,2.5vw,1.35rem);">
-          Aerospace Engineer | Autonomous UAV Systems &amp; Robotics
-        </p>
-
-        <p class="font-body text-ghost leading-relaxed max-w-xl mb-10 reveal reveal-delay-3"
-           style="font-size:clamp(0.85rem,1.6vw,1rem);">
-          Building intelligent autonomous systems at the intersection of aerospace, robotics, and edge AI.
-        </p>
-
-        <!-- CTAs -->
-        <div class="flex flex-wrap gap-4 mb-16 reveal reveal-delay-4">
-          <a href="#projects" class="btn-cyan font-mono text-sm tracking-widest py-3 px-7 rounded-md">Explore Projects</a>
-          <a href="#contact"  class="btn-white font-mono text-sm tracking-widest py-3 px-7 rounded-md">Get in Touch</a>
-        </div>
-
-        <!-- Quick stats -->
-        <div class="flex flex-wrap gap-6 reveal reveal-delay-5">
-          <div>
-            <p class="font-display font-bold text-xl text-snow">B.Tech</p>
-            <p class="font-mono text-ghost text-xs tracking-wider mt-1">Aerospace Eng.</p>
-          </div>
-          <div class="w-px bg-border self-stretch hidden sm:block"></div>
-          <div>
-            <p class="font-display font-bold text-xl text-snow">2026</p>
-            <p class="font-mono text-ghost text-xs tracking-wider mt-1">Graduating</p>
-          </div>
-          <div class="w-px bg-border self-stretch hidden sm:block"></div>
-          <div>
-            <p class="font-display font-bold text-xl text-snow">Edge AI</p>
-            <p class="font-mono text-ghost text-xs tracking-wider mt-1">RDK X5 · ROS2</p>
-          </div>
-          <div class="w-px bg-border self-stretch hidden sm:block"></div>
-          <div>
-            <p class="font-display font-bold text-xl text-snow">UAV</p>
-            <p class="font-mono text-ghost text-xs tracking-wider mt-1">Design &amp; Build</p>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Scroll indicator -->
-      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-dim" aria-hidden="true">
-        <span class="font-mono text-xs tracking-widest uppercase">Scroll</span>
-        <svg class="animate-[scrollY_2.2s_ease-in-out_infinite]" width="13" height="21" viewBox="0 0 13 21" fill="none">
-          <rect x="1" y="1" width="11" height="19" rx="5.5" stroke="#252525" stroke-width="1.4"/>
-          <rect x="5" y="5" width="3" height="5" rx="1.5" fill="#00e5ff"/>
-        </svg>
-      </div>
-
-    </section>
-
-    <div class="divider mx-6 lg:mx-10"></div>
-
-    <!-- ════════════════ ABOUT ════════════════ -->
-    <section id="about" class="py-24 lg:py-32 max-w-5xl mx-auto px-6 lg:px-10">
-
-      <div class="grid lg:grid-cols-2 gap-14 items-start">
-
-        <!-- Photo -->
-        <div class="reveal">
-          <div class="photo-frame aspect-[4/5] max-w-xs mx-auto lg:mx-0">
-            <img
-              src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=700&auto=format&fit=crop&q=80"
-              alt="Ajinkya Jawahire – Aerospace Engineer"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <!-- Mini stat chips -->
-          <div class="grid grid-cols-3 gap-3 mt-4 max-w-xs mx-auto lg:mx-0">
-            <div class="stat-card p-3 text-center">
-              <p class="font-display font-bold text-cyan text-base">UAV</p>
-              <p class="font-mono text-dim text-[9px] mt-1 tracking-wide">Builder</p>
-            </div>
-            <div class="stat-card p-3 text-center">
-              <p class="font-display font-bold text-snow text-base">Edge</p>
-              <p class="font-mono text-dim text-[9px] mt-1 tracking-wide">AI Deploy</p>
-            </div>
-            <div class="stat-card p-3 text-center">
-              <p class="font-display font-bold text-snow text-base">ROS2</p>
-              <p class="font-mono text-dim text-[9px] mt-1 tracking-wide">Robotics</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bio -->
-        <div>
-          <p class="section-label mb-4 reveal">02 — About Me</p>
-          <h2 class="font-display font-extrabold text-snow leading-tight mb-8 reveal reveal-delay-1"
-              style="font-size:clamp(2rem,4vw,3rem);">
-            Where Aerospace<br/>Meets<br/><span class="text-cyan">Autonomy</span>
-          </h2>
-
-          <div class="space-y-4 text-silver leading-relaxed text-sm font-body reveal reveal-delay-2">
-            <p>
-              I am an Aerospace Engineering graduate focused on building intelligent autonomous systems that combine robotics, computer vision, embedded computing, and UAV technology.
-            </p>
-            <p>
-              Rather than limiting myself to theoretical coursework, I have concentrated on developing practical engineering systems where hardware, software, and artificial intelligence must work together in real-world conditions. My work includes designing and fabricating UAV platforms, deploying real-time object detection models on edge AI hardware, integrating LiDAR-based obstacle avoidance systems, and exploring ROS2-based robotic architectures.
-            </p>
-            <p>
-              I am particularly interested in the intersection of aerospace, robotics, autonomy, and embedded AI. My goal is to contribute to next-generation autonomous vehicles and intelligent robotic systems.
-            </p>
-          </div>
-
-          <!-- Highlights -->
-          <div class="mt-7 space-y-2.5 reveal reveal-delay-3">
-            <div class="flex items-start gap-3">
-              <span class="text-cyan font-mono text-xs mt-0.5">▹</span>
-              <span class="text-silver text-sm">Real-time YOLOv8 on edge AI hardware at ~30–38 FPS</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <span class="text-cyan font-mono text-xs mt-0.5">▹</span>
-              <span class="text-silver text-sm">LiDAR-assisted autonomous obstacle avoidance integration</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <span class="text-cyan font-mono text-xs mt-0.5">▹</span>
-              <span class="text-silver text-sm">ROS2-based robotic architecture design and deployment</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <span class="text-cyan font-mono text-xs mt-0.5">▹</span>
-              <span class="text-silver text-sm">National-level chess player and team captain</span>
-            </div>
-          </div>
-
-          <div class="mt-9 flex gap-4 flex-wrap reveal reveal-delay-4">
-            <a href="#projects" class="btn-cyan font-mono text-xs tracking-widest py-2.5 px-6 rounded-md">View Projects</a>
-            <a href="#contact"  class="font-mono text-xs text-ghost hover:text-cyan transition-colors flex items-center gap-2 tracking-wider">Contact Me <span>→</span></a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <div class="divider mx-6 lg:mx-10"></div>
-
-    <!-- ════════════════ PROJECTS ════════════════ -->
-    <section id="projects" class="py-24 lg:py-32 max-w-5xl mx-auto px-6 lg:px-10">
-
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
-        <div>
-          <p class="section-label mb-3 reveal">03 — Featured Work</p>
-          <h2 class="font-display font-extrabold text-snow leading-tight reveal reveal-delay-1"
-              style="font-size:clamp(2rem,4vw,3rem);">
-            Selected<br/><span class="text-cyan">Projects</span>
-          </h2>
-        </div>
-        <p class="text-ghost font-body text-sm max-w-xs leading-relaxed reveal reveal-delay-2">
-          End-to-end engineering projects spanning autonomous UAV systems, aerodynamic design, and computational analysis.
-        </p>
-      </div>
-
-      <!-- Cards -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-
-        <!-- Project 1 -->
-        <div class="project-card sm:col-span-2 lg:col-span-2 reveal" onclick="openModal(0)">
-          <div class="relative overflow-hidden" style="height:240px;">
-            <img src="https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=900&auto=format&fit=crop&q=75"
-                 alt="Autonomous UAV with Edge AI"
-                 class="w-full h-full object-cover" loading="lazy"/>
-            <div class="overlay absolute inset-0 flex flex-col justify-end p-6">
-              <button class="view-btn btn-cyan font-mono text-xs tracking-widest py-2 px-4 rounded self-start">View Case Study</button>
-            </div>
-            <!-- Featured badge -->
-            <div class="absolute top-4 left-4">
-              <span class="font-mono text-[10px] tracking-widest bg-cyan text-void px-3 py-1 rounded-sm font-semibold">FEATURED</span>
-            </div>
-          </div>
-          <div class="p-6">
-            <div class="flex flex-wrap gap-2 mb-3">
-              <span class="tag-pill">ROS2</span>
-              <span class="tag-pill">YOLOv8</span>
-              <span class="tag-pill">Edge AI</span>
-              <span class="tag-pill">LiDAR</span>
-              <span class="tag-pill">MAVLink</span>
-            </div>
-            <h3 class="font-display font-bold text-snow text-lg mb-2">Onboard Object Detection &amp; Avoidance</h3>
-            <p class="text-ghost font-body text-sm leading-relaxed">
-              Complete autonomous UAV platform with real-time YOLOv8 object detection (~30–38 FPS) on D-Robotics RDK X5 edge AI hardware, LiDAR obstacle avoidance, and custom vibration-isolated sensor mount.
-            </p>
-          </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="project-card reveal reveal-delay-1" onclick="openModal(1)">
-          <div class="relative overflow-hidden" style="height:200px;">
-            <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=700&auto=format&fit=crop&q=75"
-                 alt="Airfoil Quadcopter"
-                 class="w-full h-full object-cover" loading="lazy"/>
-            <div class="overlay absolute inset-0 flex flex-col justify-end p-5">
-              <button class="view-btn btn-cyan font-mono text-xs tracking-widest py-2 px-4 rounded self-start">View Case Study</button>
-            </div>
-          </div>
-          <div class="p-5">
-            <div class="flex flex-wrap gap-2 mb-3">
-              <span class="tag-pill">SolidWorks</span>
-              <span class="tag-pill">ANSYS</span>
-              <span class="tag-pill">XFLR5</span>
-            </div>
-            <h3 class="font-display font-bold text-snow text-base mb-2">Airfoil-Shaped Quadcopter</h3>
-            <p class="text-ghost font-body text-sm leading-relaxed">
-              Designed and fabricated an airfoil-shaped UAV structure exploring lifting-body benefits in multirotor platforms, with CFD and aerodynamic analysis.
-            </p>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="project-card reveal reveal-delay-2 sm:col-span-2 lg:col-span-3" onclick="openModal(2)">
-          <div class="grid sm:grid-cols-2 gap-0">
-            <div class="relative overflow-hidden" style="min-height:200px;">
-              <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?w=700&auto=format&fit=crop&q=75"
-                   alt="CFD Airfoil Analysis"
-                   class="w-full h-full object-cover" loading="lazy"/>
-              <div class="overlay absolute inset-0 flex flex-col justify-end p-5">
-                <button class="view-btn btn-cyan font-mono text-xs tracking-widest py-2 px-4 rounded self-start">View Case Study</button>
-              </div>
-            </div>
-            <div class="p-6 flex flex-col justify-center">
-              <div class="flex flex-wrap gap-2 mb-3">
-                <span class="tag-pill">ANSYS Fluent</span>
-                <span class="tag-pill">SolidWorks</span>
-                <span class="tag-pill">CFD</span>
-              </div>
-              <h3 class="font-display font-bold text-snow text-lg mb-2">CFD Analysis of Airfoil-Based UAV Configurations</h3>
-              <p class="text-ghost font-body text-sm leading-relaxed">
-                Computational fluid dynamics studies on UAV airfoil configurations. Generated pressure and velocity contours and evaluated aerodynamic performance metrics.
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <div class="divider mx-6 lg:mx-10"></div>
-
-    <!-- ════════════════ SKILLS ════════════════ -->
-    <section id="skills" class="py-24 lg:py-32 max-w-5xl mx-auto px-6 lg:px-10">
-
-      <p class="section-label mb-4 reveal">04 — Technical Arsenal</p>
-      <h2 class="font-display font-extrabold text-snow leading-tight mb-14 reveal reveal-delay-1"
-          style="font-size:clamp(2rem,4vw,3rem);">
-        Skills &amp; <span class="text-cyan">Tools</span>
-      </h2>
-
-      <div class="space-y-10">
-
-        <!-- Autonomy & AI -->
-        <div class="reveal">
-          <p class="font-mono text-ghost text-xs tracking-widest uppercase mb-4">Autonomy &amp; Edge AI</p>
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">🤖</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">ROS2</p><p class="text-dim text-xs font-mono mt-0.5">Robotics OS</p></div>
-            </div>
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">👁️</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">YOLOv8</p><p class="text-dim text-xs font-mono mt-0.5">Object Detection</p></div>
-            </div>
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">⚡</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">RDK X5</p><p class="text-dim text-xs font-mono mt-0.5">Edge AI HW</p></div>
-            </div>
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">📡</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">MAVLink</p><p class="text-dim text-xs font-mono mt-0.5">UAV Protocol</p></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- CAD & Simulation -->
-        <div class="reveal reveal-delay-1">
-          <p class="font-mono text-ghost text-xs tracking-widest uppercase mb-4">CAD &amp; Simulation</p>
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">⚙️</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">SolidWorks</p><p class="text-dim text-xs font-mono mt-0.5">3D CAD</p></div>
-            </div>
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">💨</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">ANSYS Fluent</p><p class="text-dim text-xs font-mono mt-0.5">CFD</p></div>
-            </div>
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">📐</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">XFLR5</p><p class="text-dim text-xs font-mono mt-0.5">Airfoil Analysis</p></div>
-            </div>
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">🖥️</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">CATIA</p><p class="text-dim text-xs font-mono mt-0.5">CAD</p></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Programming & Systems -->
-        <div class="reveal reveal-delay-2">
-          <p class="font-mono text-ghost text-xs tracking-widest uppercase mb-4">Programming &amp; Systems</p>
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">🐍</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">Python</p><p class="text-dim text-xs font-mono mt-0.5">Scripting &amp; ML</p></div>
-            </div>
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">🌊</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">OpenCV</p><p class="text-dim text-xs font-mono mt-0.5">Computer Vision</p></div>
-            </div>
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">🔩</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">Pixhawk 2.4.8</p><p class="text-dim text-xs font-mono mt-0.5">Flight Controller</p></div>
-            </div>
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">🖨️</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">3D Printing</p><p class="text-dim text-xs font-mono mt-0.5">Rapid Prototyping</p></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sensing & Hardware -->
-        <div class="reveal reveal-delay-3">
-          <p class="font-mono text-ghost text-xs tracking-widest uppercase mb-4">Sensing &amp; Hardware</p>
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">📦</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">LiDAR</p><p class="text-dim text-xs font-mono mt-0.5">Obstacle Sense</p></div>
-            </div>
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">📷</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">Monocular Vision</p><p class="text-dim text-xs font-mono mt-0.5">Camera Systems</p></div>
-            </div>
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">🛰️</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">GPS / IMU</p><p class="text-dim text-xs font-mono mt-0.5">Navigation</p></div>
-            </div>
-            <div class="skill-chip p-4 flex items-center gap-3">
-              <span class="text-lg">🔧</span>
-              <div><p class="text-ivory text-sm font-display font-semibold">Vibration Isolation</p><p class="text-dim text-xs font-mono mt-0.5">Mechanical Design</p></div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Competency levels -->
-      <div class="mt-14 reveal reveal-delay-4">
-        <p class="font-mono text-ghost text-xs tracking-widest uppercase mb-7">Core Competencies</p>
-        <div class="grid sm:grid-cols-2 gap-x-14 gap-y-4">
-
-          <div class="flex items-center justify-between stat-card px-4 py-3">
-            <span class="font-body text-silver text-sm">SolidWorks</span>
-            <span class="level-badge level-advanced">Advanced</span>
-          </div>
-          <div class="flex items-center justify-between stat-card px-4 py-3">
-            <span class="font-body text-silver text-sm">ANSYS Fluent</span>
-            <span class="level-badge level-intermediate">Intermediate</span>
-          </div>
-          <div class="flex items-center justify-between stat-card px-4 py-3">
-            <span class="font-body text-silver text-sm">Python</span>
-            <span class="level-badge level-intermediate">Intermediate</span>
-          </div>
-          <div class="flex items-center justify-between stat-card px-4 py-3">
-            <span class="font-body text-silver text-sm">ROS2</span>
-            <span class="level-badge level-familiar">Familiar</span>
-          </div>
-          <div class="flex items-center justify-between stat-card px-4 py-3">
-            <span class="font-body text-silver text-sm">YOLOv8</span>
-            <span class="level-badge level-intermediate">Intermediate</span>
-          </div>
-          <div class="flex items-center justify-between stat-card px-4 py-3">
-            <span class="font-body text-silver text-sm">CATIA</span>
-            <span class="level-badge level-familiar">Familiar</span>
-          </div>
-
-        </div>
-
-        <!-- Legend -->
-        <div class="flex flex-wrap gap-5 mt-6">
-          <div class="flex items-center gap-2"><span class="level-badge level-advanced">Advanced</span><span class="text-dim text-xs font-mono">Deep hands-on experience</span></div>
-          <div class="flex items-center gap-2"><span class="level-badge level-intermediate">Intermediate</span><span class="text-dim text-xs font-mono">Practical project usage</span></div>
-          <div class="flex items-center gap-2"><span class="level-badge level-familiar">Familiar</span><span class="text-dim text-xs font-mono">Working knowledge</span></div>
-        </div>
-      </div>
-
-    </section>
-
-    <div class="divider mx-6 lg:mx-10"></div>
-
-    <!-- ════════════════ EXPERIENCE / EDUCATION ════════════════ -->
-    <section id="experience" class="py-24 lg:py-32 max-w-5xl mx-auto px-6 lg:px-10">
-
-      <p class="section-label mb-4 reveal">05 — Background</p>
-      <h2 class="font-display font-extrabold text-snow leading-tight mb-14 reveal reveal-delay-1"
-          style="font-size:clamp(2rem,4vw,3rem);">
-        Education &amp; <span class="text-cyan">Achievements</span>
-      </h2>
-
-      <div class="grid lg:grid-cols-2 gap-14">
-
-        <!-- Education -->
-        <div>
-          <p class="font-mono text-ghost text-xs tracking-widest uppercase mb-8 reveal">Education</p>
-          <div class="relative pl-8">
-            <div class="timeline-line"></div>
-
-            <div class="mb-10 reveal reveal-delay-1">
-              <div class="flex gap-4">
-                <div class="timeline-dot mt-1.5" style="background:#f5a623;box-shadow:0 0 9px rgba(245,166,35,0.5);"></div>
-                <div>
-                  <div class="flex flex-wrap items-center gap-3 mb-1">
-                    <h3 class="font-display font-bold text-snow text-lg">B.Tech Aerospace Engineering</h3>
-                    <span class="tag-pill">2022 – 2026</span>
-                  </div>
-                  <p class="text-amber font-mono text-xs tracking-wider mb-3">MIT ADT University · Pune, India</p>
-                  <ul class="space-y-2 text-ghost font-body text-sm">
-                    <li class="flex gap-2"><span class="text-cyan shrink-0">▹</span>Focus on autonomous systems, aerodynamics, and robotics</li>
-                    <li class="flex gap-2"><span class="text-cyan shrink-0">▹</span>Built multiple hands-on UAV and edge AI projects</li>
-                    <li class="flex gap-2"><span class="text-cyan shrink-0">▹</span>Integrated interdisciplinary skills: hardware + software + AI</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- What I'm exploring -->
-          <div class="reveal reveal-delay-2 mt-2">
-            <p class="font-mono text-ghost text-xs tracking-widest uppercase mb-5">Currently Exploring</p>
-            <div class="space-y-3">
-              <div class="stat-card p-4 flex items-center gap-4">
-                <span class="text-lg">🧠</span>
-                <div>
-                  <p class="text-ivory text-sm font-display font-semibold">Advanced ROS2 Navigation Stack</p>
-                  <p class="text-dim font-mono text-xs">Nav2 · SLAM · Sensor Fusion</p>
-                </div>
-              </div>
-              <div class="stat-card p-4 flex items-center gap-4">
-                <span class="text-lg">🔗</span>
-                <div>
-                  <p class="text-ivory text-sm font-display font-semibold">Multi-Agent UAV Coordination</p>
-                  <p class="text-dim font-mono text-xs">Swarm Logic · MAVLink</p>
-                </div>
-              </div>
-              <div class="stat-card p-4 flex items-center gap-4">
-                <span class="text-lg">🤖</span>
-                <div>
-                  <p class="text-ivory text-sm font-display font-semibold">Reinforcement Learning for Control</p>
-                  <p class="text-dim font-mono text-xs">Sim-to-Real Transfer</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Achievements -->
-        <div>
-          <p class="font-mono text-ghost text-xs tracking-widest uppercase mb-8 reveal">Achievements &amp; Activities</p>
-
-          <div class="relative pl-8">
-            <div class="timeline-line"></div>
-
-            <div class="mb-8 reveal reveal-delay-1">
-              <div class="flex gap-4">
-                <div class="timeline-dot mt-1.5"></div>
-                <div>
-                  <h3 class="font-display font-bold text-snow text-base mb-1">Chess Captain &amp; National-Level Player</h3>
-                  <p class="text-cyan font-mono text-xs tracking-wider mb-2">All India Chess Federation</p>
-                  <p class="text-ghost font-body text-sm leading-relaxed">Represented institution as Chess Team Captain. Competed at national-level tournaments, demonstrating strategic thinking, patience, and high-pressure decision-making — skills directly applicable to autonomous systems design.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="mb-8 reveal reveal-delay-2">
-              <div class="flex gap-4">
-                <div class="timeline-dot mt-1.5"></div>
-                <div>
-                  <h3 class="font-display font-bold text-snow text-base mb-1">Autonomous UAV Platform Build</h3>
-                  <p class="text-cyan font-mono text-xs tracking-wider mb-2">End-to-End Hardware + AI Project</p>
-                  <p class="text-ghost font-body text-sm leading-relaxed">Designed, fabricated, and programmed a complete autonomous UAV from scratch — integrating edge AI inference, LiDAR sensing, flight control, and mechanical vibration isolation. Total cost constrained to ~₹35,600.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="mb-2 reveal reveal-delay-3">
-              <div class="flex gap-4">
-                <div class="timeline-dot mt-1.5"></div>
-                <div>
-                  <h3 class="font-display font-bold text-snow text-base mb-1">Interdisciplinary Self-Directed Learning</h3>
-                  <p class="text-cyan font-mono text-xs tracking-wider mb-2">Robotics · Computer Vision · Embedded Systems</p>
-                  <p class="text-ghost font-body text-sm leading-relaxed">Independently studied and applied ROS2, YOLOv8, edge AI deployment, and PX4 flight stack — going significantly beyond standard aerospace curriculum to build real-world autonomous systems competency.</p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <div class="divider mx-6 lg:mx-10"></div>
-
-    <!-- ════════════════ CONTACT ════════════════ -->
-    <section id="contact" class="py-24 lg:py-32 max-w-5xl mx-auto px-6 lg:px-10">
-
-      <p class="section-label mb-4 reveal">06 — Get In Touch</p>
-      <h2 class="font-display font-extrabold text-snow leading-tight mb-4 reveal reveal-delay-1"
-          style="font-size:clamp(2rem,4vw,3rem);">
-        Let's Build<br/><span class="text-cyan">Something</span><br/>That Flies
-      </h2>
-      <p class="text-ghost font-body text-sm max-w-md leading-relaxed mb-14 reveal reveal-delay-2">
-        Open to internship opportunities, research collaborations, and full-time roles in autonomous systems, robotics, and aerospace. Graduating 2026.
-      </p>
-
-      <div class="grid lg:grid-cols-2 gap-12">
-
-        <!-- Form -->
-        <form class="space-y-5 reveal" onsubmit="handleFormSubmit(event)">
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label class="font-mono text-ghost text-xs tracking-widest block mb-2">Name</label>
-              <input type="text" placeholder="Your name" class="form-input py-3 px-4 text-sm" required />
-            </div>
-            <div>
-              <label class="font-mono text-ghost text-xs tracking-widest block mb-2">Email</label>
-              <input type="email" placeholder="you@company.com" class="form-input py-3 px-4 text-sm" required />
-            </div>
-          </div>
-          <div>
-            <label class="font-mono text-ghost text-xs tracking-widest block mb-2">Subject</label>
-            <input type="text" placeholder="Internship opportunity, collaboration…" class="form-input py-3 px-4 text-sm" />
-          </div>
-          <div>
-            <label class="font-mono text-ghost text-xs tracking-widest block mb-2">Message</label>
-            <textarea rows="5" placeholder="Tell me about the role or project…" class="form-input py-3 px-4 text-sm resize-none"></textarea>
-          </div>
-          <button type="submit" id="form-submit-btn" class="btn-cyan font-mono text-sm tracking-widest py-3 px-8 rounded-md w-full">
-            Send Message →
-          </button>
-          <div id="form-success" class="hidden text-cyan font-mono text-sm text-center py-3 border border-cyan/20 rounded-md" style="background:rgba(0,229,255,0.05);">
-            ✓ Message sent! I'll reply within 24 hours.
-          </div>
-        </form>
-
-        <!-- Contact info -->
-        <div class="reveal reveal-delay-1">
-          <div class="space-y-5 mb-10">
-            <a href="mailto:ajinkyajawahire@gmail.com" class="flex items-start gap-4 group">
-              <div class="stat-card p-3 mt-0.5 group-hover:border-cyan/30 transition-colors">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              </div>
-              <div>
-                <p class="font-mono text-ghost text-xs tracking-widest uppercase mb-1">Email</p>
-                <p class="text-ivory text-sm group-hover:text-cyan transition-colors">ajinkyajawahire@gmail.com</p>
-              </div>
-            </a>
-            <a href="tel:+918600859387" class="flex items-start gap-4 group">
-              <div class="stat-card p-3 mt-0.5 group-hover:border-cyan/30 transition-colors">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-              </div>
-              <div>
-                <p class="font-mono text-ghost text-xs tracking-widest uppercase mb-1">Phone</p>
-                <p class="text-ivory text-sm group-hover:text-cyan transition-colors">+91 86008 59387</p>
-              </div>
-            </a>
-            <div class="flex items-start gap-4">
-              <div class="stat-card p-3 mt-0.5">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
-              </div>
-              <div>
-                <p class="font-mono text-ghost text-xs tracking-widest uppercase mb-1">Location</p>
-                <p class="text-ivory text-sm">Pune, Maharashtra, India</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-4">
-              <div class="stat-card p-3 mt-0.5">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              </div>
-              <div>
-                <p class="font-mono text-ghost text-xs tracking-widest uppercase mb-1">Availability</p>
-                <p class="text-ivory text-sm">Open to internships &amp; roles — <span class="text-cyan">graduating 2026</span></p>
-              </div>
-            </div>
-          </div>
-
-          <p class="font-mono text-ghost text-xs tracking-widest uppercase mb-4">Find Me Online</p>
-          <div class="flex gap-3 flex-wrap">
-            <!-- LinkedIn -->
-            <a href="#" class="social-btn" aria-label="LinkedIn">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="#e6e6e6"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <!-- GitHub -->
-            <a href="#" class="social-btn" aria-label="GitHub">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#e6e6e6" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-            </a>
-            <!-- Email direct -->
-            <a href="mailto:ajinkyajawahire@gmail.com" class="social-btn" aria-label="Email">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#e6e6e6" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ════════════════ FOOTER ════════════════ -->
-    <footer class="border-t border-border py-9 max-w-5xl mx-auto px-6 lg:px-10">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <span class="font-display font-extrabold text-snow">AJ<span class="text-cyan">.</span></span>
-        <p class="font-mono text-dim text-xs text-center">
-          © 2026 Ajinkya Jawahire · Aerospace Engineer · Built with precision
-        </p>
-        <a href="#hero" class="font-mono text-ghost text-xs hover:text-cyan transition-colors tracking-wider">Back to top ↑</a>
-      </div>
-    </footer>
-
-  </div><!-- /scroll-root -->
-
-
-  <!-- ═══════════════ SCRIPTS ═══════════════ -->
-  <script>
-    /* ── Refs ── */
-    const scrollRoot = document.getElementById('scroll-root');
-
-    /* ── Cursor glow ── */
-    const cursorGlow = document.getElementById('cursor-glow');
-    document.addEventListener('mousemove', e => {
-      cursorGlow.style.left = e.clientX + 'px';
-      cursorGlow.style.top  = e.clientY + 'px';
-    });
-
-    /* ── Progress bar ── */
-    scrollRoot.addEventListener('scroll', () => {
-      const pct = scrollRoot.scrollTop / (scrollRoot.scrollHeight - scrollRoot.clientHeight) * 100;
-      document.getElementById('progress-bar').style.width = pct + '%';
-    }, { passive: true });
-
-    /* ── Navbar on scroll ── */
-    scrollRoot.addEventListener('scroll', () => {
-      document.getElementById('navbar').classList.toggle('scrolled', scrollRoot.scrollTop > 50);
-    }, { passive: true });
-
-    /* ── Scroll-reveal (IntersectionObserver on scrollRoot) ── */
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px', root: scrollRoot });
-
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-    /* ── Mobile nav ── */
-    function toggleMobileNav() {
-      const open = document.getElementById('mobile-nav').classList.toggle('open');
-      document.getElementById('ham-btn').classList.toggle('open', open);
-      const ovl = document.getElementById('mobile-overlay');
-      ovl.classList.toggle('opacity-0', !open);
-      ovl.classList.toggle('pointer-events-none', !open);
-    }
-    function closeMobileNav() {
-      document.getElementById('mobile-nav').classList.remove('open');
-      document.getElementById('ham-btn').classList.remove('open');
-      const ovl = document.getElementById('mobile-overlay');
-      ovl.classList.add('opacity-0', 'pointer-events-none');
-    }
-
-    /* ── Project data ── */
-    const projects = [
-      {
-        title: 'Onboard Object Detection & Avoidance Using Edge AI and Monocular Vision with LiDAR Support',
-        tags: ['ROS2', 'Python', 'YOLOv8', 'D-Robotics RDK X5', 'Pixhawk 2.4.8', 'LiDAR', 'MAVLink', 'SolidWorks', '3D Printing'],
-        image: 'https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=900&auto=format&fit=crop&q=75',
-        challenge: 'Design and build a fully autonomous UAV platform capable of real-time object detection and obstacle avoidance using onboard edge AI hardware — without relying on off-board computing — while keeping total cost accessible (~₹35,600).',
-        solution: 'Developed a complete UAV system integrating the D-Robotics RDK X5 edge AI processor running YOLOv8 inference at ~30–38 FPS. LiDAR data was fused for depth-aware obstacle avoidance. A custom vibration-isolated sensor mount (designed in SolidWorks and 3D-printed) minimised motion blur. MAVLink over ROS2 bridged the AI pipeline with Pixhawk 2.4.8 flight control.',
-        results: [
-          'Real-time YOLOv8 object detection at ~30–38 FPS on edge hardware',
-          'LiDAR-assisted collision avoidance integrated into ROS2 pipeline',
-          'Custom vibration-isolated mount reduced camera shake significantly',
-          'Full system built for ~₹35,600 — cost-efficient and replicable',
-        ],
-      },
-      {
-        title: 'Enhanced Lift Airfoil-Shaped Quadcopter Drone',
-        tags: ['SolidWorks', 'ANSYS Fluent', 'XFLR5', '3D Printing'],
-        image: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=900&auto=format&fit=crop&q=75',
-        challenge: 'Explore whether an airfoil-shaped fuselage can provide meaningful aerodynamic lift benefits to a multirotor UAV, improving efficiency compared to conventional flat-plate designs.',
-        solution: 'Designed an airfoil-profiled UAV body using SolidWorks, selected a suitable NACA profile via XFLR5 panel analysis, and conducted CFD simulations in ANSYS Fluent to evaluate lift generation and drag characteristics. Fabricated the structure using FDM 3D printing.',
-        results: [
-          'Airfoil-shaped body demonstrated measurable lift contribution in CFD',
-          'Generated pressure and velocity contour data validating concept feasibility',
-          'Physical prototype fabricated and structurally evaluated',
-          'Insights documented for future lifting-body multirotor development',
-        ],
-      },
-      {
-        title: 'CFD Analysis of Airfoil-Based UAV Configurations',
-        tags: ['ANSYS Fluent', 'SolidWorks', 'CFD', 'Aerodynamics'],
-        image: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?w=900&auto=format&fit=crop&q=75',
-        challenge: 'Systematically evaluate the aerodynamic performance of different airfoil-based UAV configurations using computational fluid dynamics, generating quantitative data on lift, drag, and pressure distribution.',
-        solution: 'Modelled multiple UAV airfoil configurations in SolidWorks and imported into ANSYS Fluent for mesh generation and steady-state CFD simulation. Analysed pressure coefficients, velocity streamlines, and aerodynamic force coefficients across a range of angles of attack.',
-        results: [
-          'Generated comprehensive pressure and velocity contour visualisations',
-          'Quantified Cl/Cd ratios for multiple UAV configurations',
-          'Identified optimal angle of attack ranges for each configuration',
-          'Results provided data-driven guidance for UAV airframe selection',
-        ],
-      },
-    ];
-
-    /* ── Modal open / close ── */
-    function openModal(idx) {
-      const p = projects[idx];
-      document.getElementById('modal-content').innerHTML = `
-        <div class="rounded-lg overflow-hidden mb-6" style="height:200px;">
-          <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover"/>
-        </div>
-        <div class="flex flex-wrap gap-2 mb-4">${p.tags.map(t => `<span class="tag-pill">${t}</span>`).join('')}</div>
-        <h2 id="modal-title" class="font-display font-extrabold text-xl sm:text-2xl text-snow mb-6 leading-snug">${p.title}</h2>
-        <div class="space-y-6">
-          <div>
-            <p class="section-label mb-2">Challenge</p>
-            <p class="text-silver font-body text-sm leading-relaxed">${p.challenge}</p>
-          </div>
-          <div>
-            <p class="section-label mb-2">Approach</p>
-            <p class="text-silver font-body text-sm leading-relaxed">${p.solution}</p>
-          </div>
-          <div>
-            <p class="section-label mb-3">Outcomes</p>
-            <ul class="space-y-2">
-              ${p.results.map(r => `<li class="flex gap-2 text-silver font-body text-sm"><span class="text-cyan shrink-0">▹</span>${r}</li>`).join('')}
-            </ul>
-          </div>
-        </div>
-      `;
-      document.getElementById('modal-overlay').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeModal() {
-      document.getElementById('modal-overlay').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    function handleModalClick(e) {
-      if (e.target === document.getElementById('modal-overlay')) closeModal();
-    }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-    /* ── Contact form ── */
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      const btn = document.getElementById('form-submit-btn');
-      btn.textContent = 'Sending…';
-      btn.disabled = true;
-      setTimeout(() => {
-        btn.style.display = 'none';
-        document.getElementById('form-success').classList.remove('hidden');
-      }, 1100);
-    }
-  </script>
-
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-[#1f1f1f]">
+  <div class="max-w-5xl mx-auto px-6 py-8 flex flex-col sm:flex-row gap-3 justify-between items-center fm text-xs mu">
+    <span>© 2026 Ajinkya Jawahire</span><a href="#hero" class="hover:text-white">Back to top ↑</a>
+  </div>
+</footer>
+</main></div>
+
+<script>
+const S=document.getElementById('scroll'),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* Scroll reveal, header state, progress bar */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{root:S,threshold:.08});
+$$('.rv').forEach(el=>io.observe(el));
+S.addEventListener('scroll',()=>{$('#nav').classList.toggle('sc',S.scrollTop>40);$('#bar').style.width=S.scrollTop/(S.scrollHeight-S.clientHeight)*100+'%'},{passive:true});
+/* Active nav link */
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.nl').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{root:S,rootMargin:'-45% 0px -50% 0px'});
+$$('main section[id]').forEach(s=>spy.observe(s));
+/* Mobile drawer */
+function dr(){$('#dr').classList.toggle('open')}
+/* Project filter pills */
+$$('.pill').forEach(b=>b.onclick=()=>{
+  $$('.pill').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+  $$('.proj').forEach(c=>c.classList.toggle('off',!(b.dataset.f==='all'||c.dataset.c.split('|').includes(b.dataset.f))));
+});
+/* Project details (only facts from the portfolio) */
+const P=[
+ {t:'Onboard Object Detection & Avoidance Using Edge AI and Monocular Vision with LiDAR Support',g:['ROS2','Python','YOLOv8','D-Robotics RDK X5','Pixhawk 2.4.8','LiDAR','MAVLink','SolidWorks','3D Printing'],k:['Developed a complete autonomous UAV platform','Real-time YOLOv8 object detection (~30–38 FPS)','LiDAR-assisted obstacle avoidance','Custom vibration-isolated sensor mount','Total cost ~₹35,600'],l:1},
+ {t:'Enhanced Lift Airfoil-Shaped Quadcopter Drone',g:['SolidWorks','ANSYS Fluent','XFLR5','3D Printing'],k:['Designed and fabricated an airfoil-shaped UAV structure to explore lifting-body benefits in multirotor platforms','Conducted aerodynamic analysis']},
+ {t:'CFD Analysis of Airfoil-Based UAV Configurations',g:['ANSYS Fluent','SolidWorks'],k:['Performed computational fluid dynamics studies on UAV airfoil configurations','Generated pressure/velocity contours and evaluated aerodynamic performance']},
+ {t:'Chess Captain & National-Level Player',g:['Leadership'],k:['Chess Team Captain','National-level chess achievements']}];
+function om(i){const p=P[i];
+ $('#mc').innerHTML=`<div class="flex flex-wrap gap-2 mb-4">${p.g.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+ <h2 id="mt" class="fd font-bold text-xl mb-5 leading-snug">${p.t}</h2><p class="lbl mb-3">Key points</p>
+ <ul class="space-y-2 text-sm mu">${p.k.map(x=>`<li><span class="rd">▹</span> ${x}</li>`).join('')}</ul>
+ ${p.l?'<a href="robotics.html" class="btn b-r mt-7">Full story on Robotics Journey →</a>':''}`;
+ $('#mo').classList.add('open')}
+function cm(){$('#mo').classList.remove('open')}
+document.addEventListener('keydown',e=>e.key==='Escape'&&cm());
+/* Contact: compose an email in the visitor's mail app */
+function send(e){e.preventDefault();const f=e.target.elements;
+ location.href='mailto:ajinkyajawahire@gmail.com?subject='+encodeURIComponent(f.s.value||'Portfolio enquiry')+'&body='+encodeURIComponent(f.m.value+'\n\n— '+f.n.value+' ('+f.e.value+')')}
+</script>
 </body>
 </html>
