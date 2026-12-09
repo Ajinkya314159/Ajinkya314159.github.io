@@ -20,7 +20,7 @@ body{margin:0;overflow:hidden}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{50%{opacity:.35}}
 /* ---- Background layers: navy gradient + cursor bloom, hex lattice, particles, scan-lines ---- */
-#hg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,70%) var(--my,25%),rgba(168,85,247,.11),transparent 65%),radial-gradient(ellipse 85% 65% at 50% -10%,#161c3a 0%,var(--bg2) 42%,var(--bg) 82%)}
+#hg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(150px circle at var(--mx,70%) var(--my,25%),rgba(168,85,247,.07),transparent 100%),radial-gradient(ellipse 85% 65% at 50% -10%,#161c3a 0%,var(--bg2) 42%,var(--bg) 82%)}
 #hx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 35%,#000 10%,transparent 80%);mask-image:radial-gradient(ellipse 75% 65% at 50% 35%,#000 10%,transparent 80%)}
 #hx i{position:absolute;inset:-90px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90'%3E%3Cpath d='M0 15L26 0L52 15M0 15V45M52 15V45M0 45L26 60L52 45M26 60V90' fill='none' stroke='%23a855f7' stroke-opacity='.17'/%3E%3C/svg%3E");background-size:52px 90px;animation:drift 36s linear infinite}
 @keyframes drift{to{transform:translate3d(52px,90px,0)}}
@@ -119,6 +119,8 @@ body{margin:0;overflow:hidden}
 @media(min-width:640px){.ring .ch{display:block}}
 a:focus-visible,button:focus-visible{outline:2px solid var(--p2);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+#hx.on i{display:none}
+#gc{position:absolute;inset:0;width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -252,8 +254,41 @@ S.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle
  /* Scroll percentage readout in the viewport frame */
  const sc=$('#scroll'),pct=$('#pct');
  sc.addEventListener('scroll',()=>{const m=sc.scrollHeight-sc.clientHeight;pct.textContent=String(Math.round(m?sc.scrollTop/m*100:0)).padStart(3,'0')},{passive:true});
- /* Cursor bloom */
- if(matchMedia('(hover:hover)').matches&&!rm){let q=0;const hg=$('#hg');addEventListener('pointermove',e=>{if(q)return;q=requestAnimationFrame(()=>{q=0;hg.style.setProperty('--mx',e.clientX+'px');hg.style.setProperty('--my',e.clientY+'px')})},{passive:true})}
+ /* Gravitational grid: hex lattice redrawn on a canvas and bent toward the cursor (fine pointers only; the CSS lattice #hx i stays as fallback) */
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!rm){
+  const hx=$('#hx'),g=document.createElement('canvas'),cx=g.getContext&&g.getContext('2d');
+  if(cx){
+   g.id='gc';hx.appendChild(g);hx.classList.add('on');
+   const hg=$('#hg'),R=210,T0=performance.now(),SG=[[0,15,26,0],[26,0,52,15],[0,15,0,45],[0,45,26,60],[26,60,52,45],[26,60,26,90]];
+   let W,H,D,mx=0,my=0,lx=0,ly=0,s=0,st=0,last=0,raf=0,tm=0,seen=0;
+   const warp=(x,y)=>{const dx=x-lx,dy=y-ly,k=1-.55*s*Math.exp(-(dx*dx+dy*dy)/(R*R));return [lx+dx*k,ly+dy*k]};
+   function draw(t){
+    const ox=(t-T0)/36000*52%52,oy=(t-T0)/36000*90%90,p=new Path2D,L=R*2.4;
+    cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
+    for(let j=-1;j*90<H+90;j++)for(let i=-1;i*52<W+52;i++){
+     const bx=i*52+ox,by=j*90+oy;
+     for(const e of SG){
+      const x1=bx+e[0],y1=by+e[1],x2=bx+e[2],y2=by+e[3];
+      if(s<.01||Math.hypot((x1+x2)/2-lx,(y1+y2)/2-ly)>L){p.moveTo(x1,y1);p.lineTo(x2,y2);continue}
+      let q=warp(x1,y1);p.moveTo(q[0],q[1]);
+      for(let n=1;n<=4;n++){q=warp(x1+(x2-x1)*n/4,y1+(y2-y1)*n/4);p.lineTo(q[0],q[1])}
+     }}
+    cx.lineWidth=1;cx.strokeStyle='rgba(168,85,247,.17)';cx.stroke(p);
+    if(s>.01){const gr=cx.createRadialGradient(lx,ly,0,lx,ly,R*1.1);gr.addColorStop(0,'rgba(216,180,254,'+.5*s+')');gr.addColorStop(1,'rgba(216,180,254,0)');cx.strokeStyle=gr;cx.stroke(p)}
+   }
+   function tick(t){raf=0;const dt=Math.min(t-(last||t-16),64),a=1-Math.exp(-dt/110);last=t;
+    lx+=(mx-lx)*a;ly+=(my-ly)*a;s+=(st-s)*(1-Math.exp(-dt/240));
+    draw(t);if(seen){hg.style.setProperty('--mx',lx+'px');hg.style.setProperty('--my',ly+'px')}
+    if(document.hidden)return;
+    if(Math.abs(mx-lx)>.2||Math.abs(my-ly)>.2||Math.abs(st-s)>.004)raf=requestAnimationFrame(tick);else{last=0;tm=setTimeout(kick,70)}}
+   function kick(){if(!raf){clearTimeout(tm);raf=requestAnimationFrame(tick)}}
+   function fit(){D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;g.width=W*D;g.height=H*D;kick()}
+   addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX;my=e.clientY;if(!seen){lx=mx;ly=my;seen=1}st=1;kick()},{passive:true});
+   document.documentElement.addEventListener('pointerleave',()=>{st=0;kick()});
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+   addEventListener('resize',fit);fit();
+  }
+ }
  /* Drifting purple particles (paused when tab hidden) */
  const c=$('#pc'),x=c.getContext('2d');let w,h,d,P=[],run=false;
  function size(){d=Math.min(devicePixelRatio||1,2);w=c.width=innerWidth*d;h=c.height=innerHeight*d;
